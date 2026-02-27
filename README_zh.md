@@ -18,15 +18,17 @@ WOL 网络唤醒控制台是一个基于 Flask 构建的 Web 应用程序，允�
 - **前端**：HTML/CSS/JavaScript、Jinja2 模板
 - **核心依赖**：`wakeonlan` 协议包，用于发送魔术包（Magic Packets）
 
-## 安装运行
+## 安装部署
 
-1. 进入项目目录：
+1. 克隆代码仓库并进入项目目录：
    ```bash
-   cd /opt/wol-console
+   git clone https://github.com/ccutils/wol-console.git
+   cd wol-console
    ```
 
-2. 激活虚拟环境：
+2. 创建并激活虚拟环境：
    ```bash
+   python3 -m venv venv
    source venv/bin/activate
    ```
 
@@ -35,10 +37,12 @@ WOL 网络唤醒控制台是一个基于 Flask 构建的 Web 应用程序，允�
    pip install -r requirements.txt
    ```
 
-4. 运行应用：
+4. 运行应用（推荐使用 Gunicorn 方式运行）：
    ```bash
-   python app.py
+   pip install gunicorn
+   gunicorn -w 4 -b 0.0.0.0:5000 app:app
    ```
+   *（或者在开发模式下运行：`python app.py`）*
 
 ## 使用说明
 

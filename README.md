@@ -18,15 +18,17 @@ Wake-on-LAN Console is a web-based application built with Flask that allows you 
 - **Frontend**: HTML/CSS/JavaScript, Jinja2 Templates
 - **Core Package**: `wakeonlan` for sending magic packets
 
-## Installation
+## Installation and Deployment
 
-1. Navigate to the project directory:
+1. Clone the codebase and navigate to the project directory:
    ```bash
-   cd /opt/wol-console
+   git clone https://github.com/ccutils/wol-console.git
+   cd wol-console
    ```
 
-2. Activate the virtual environment:
+2. Create and activate a virtual environment:
    ```bash
+   python3 -m venv venv
    source venv/bin/activate
    ```
 
@@ -35,10 +37,12 @@ Wake-on-LAN Console is a web-based application built with Flask that allows you 
    pip install -r requirements.txt
    ```
 
-4. Run the application:
+4. Run the application (Recommended way using gunicorn):
    ```bash
-   python app.py
+   pip install gunicorn
+   gunicorn -w 4 -b 0.0.0.0:5000 app:app
    ```
+   *(Alternative for development mode: `python app.py`)*
 
 ## Usage
 
