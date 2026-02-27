@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card shadow border-0 rounded-4 mb-4">
+            <div class="card-body p-4 p-md-5">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="fw-bold text-primary mb-0">👑 {{ _('Admin Console: Users') }}</h3>
+                    <form action="{{ url_for('toggle_registration') }}" method="POST" class="m-0">
+                        <button type="submit"
+                            class="btn btn-{{ 'warning' if reg_enabled else 'success' }} rounded-pill px-4 shadow-sm fw-bold">
+                            {{ _('Disable Registration') if reg_enabled else _('Enable Registration') }}
+                        </button>
+                    </form>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle bg-white">
+                        <thead class="bg-light text-secondary">
+                            <tr>
+                                <th>ID</th>
+                                <th>{{ _('Username') }}</th>
+                                <th>{{ _('Role') }}</th>
+                                <th>{{ _('Status') }}</th>
+                                <th class="text-end">{{ _('Actions') }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for u in users %}
+                            <tr>
+                                <td>{{ u.id }}</td>
+                                <td><span class="fw-bold">{{ u.username }}</span></td>
+                                <td>
+                                    {% if u.is_admin %}
+                                    <span class="badge bg-danger rounded-pill">{{ _('Admin') }}</span>
+                                    {% else %}
+                                    <span class="badge bg-secondary rounded-pill">{{ _('User') }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if u.is_active_user %}
+                                    <span class="badge bg-success rounded-pill">{{ _('Active') }}</span>
+                                    {% else %}
+                                    <span class="badge bg-secondary rounded-pill">{{ _('Disabled') }}</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-end">
+                                    {% if u.id != current_user.id %}
+                                    <form action="{{ url_for('admin_users') }}" method="POST" class="d-inline">
+                                        <input type="hidden" name="user_id" value="{{ u.id }}">
+
+                                        <button type="submit" name="action" value="toggle_active"
+                                            class="btn btn-sm btn-outline-{{ 'secondary' if u.is_active_user else 'success' }} rounded-pill mb-1">
+                                            {{ _('Disable') if u.is_active_user else _('Enable') }}
+                                        </button>
+
+                                        <button type="submit" name="action" value="toggle_admin"
+                                            class="btn btn-sm btn-outline-{{ 'danger' if u.is_admin else 'warning' }} rounded-pill mb-1">
+                                            {{ _('Unset Admin') if u.is_admin else _('Set Admin') }}
+                                        </button>
+                                    </form>
+                                    <button type="button" class="btn btn-sm btn-outline-primary rounded-pill mb-1"
+                                        data-bs-toggle="modal" data-bs-target="#passwordModal{{ u.id }}">
+                                        {{ _('Reset Pwd') }}
+                                    </button>
+                                    {% else %}
+                                    <span class="text-muted small">{{ _('Current User') }}</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+
+                            <!-- Password Reset Modal -->
+                            <div class="modal fade" id="passwordModal{{ u.id }}" tabindex="-1">
+                                <div class="modal-dialog">
+                                    <div class="modal-content border-0 rounded-4 shadow">
+                                        <div class="modal-header border-0 pb-0">
+                                            <h5 class="modal-title fw-bold text-primary">{{ _('Reset Password for
+                                                %(username)s', username=u.username) }}</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <div class="modal-body p-4">
+                                            <form action="{{ url_for('admin_users') }}" method="POST">
+                                                <input type="hidden" name="action" value="change_password">
+                                                <input type="hidden" name="user_id" value="{{ u.id }}">
+                                                <div class="mb-3">
+                                                    <label class="form-label text-secondary fw-bold">{{ _('New
+                                                        Password') }}</label>
+                                                    <input type="password" name="new_password"
+                                                        class="form-control form-control-lg bg-light border-0" required
+                                                        minlength="6">
+                                                </div>
+                                                <div class="d-grid mt-4">
+                                                    <button type="submit"
+                                                        class="btn btn-primary btn-lg rounded-pill shadow-sm fw-bold">{{
+                                                        _('Update Password') }}</button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

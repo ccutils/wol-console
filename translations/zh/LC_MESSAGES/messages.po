@@ -1,0 +1,508 @@
+# Chinese translations for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-02-27 13:34+0800\n"
+"PO-Revision-Date: 2026-02-27 13:20+0800\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh\n"
+"Language-Team: zh <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: app.py:48 app.py:64
+msgid "Your account has been disabled by administrator."
+msgstr "您的账户已被管理员禁用。"
+
+#: app.py:69
+msgid "Invalid username or password"
+msgstr "用户名或密码无效"
+
+#: app.py:79
+msgid "Registration is currently disabled by administrator."
+msgstr "管理员目前已禁用注册功能。"
+
+#: app.py:87
+msgid "Username already exists"
+msgstr "用户名已存在"
+
+#: app.py:95
+msgid "Registration successful! Please login."
+msgstr "注册成功！请登录。"
+
+#: app.py:117
+msgid "Invalid MAC address format"
+msgstr "MAC地址格式无效"
+
+#: app.py:124
+msgid "Host added successfully"
+msgstr "主机添加成功"
+
+#: app.py:137
+msgid "Host deleted successfully"
+msgstr "主机删除成功"
+
+#: app.py:145
+msgid "Host not found"
+msgstr "未找到主机"
+
+#: app.py:149
+#, python-format
+msgid "Magic packet sent to %(host_name)s"
+msgstr "已向 %(host_name)s 发送魔术包"
+
+#: app.py:160
+msgid "Language updated successfully"
+msgstr "语言更新成功"
+
+#: app.py:167
+msgid "Access denied"
+msgstr "拒绝访问"
+
+#: app.py:176
+msgid "Invalid action"
+msgstr "无效操作"
+
+#: app.py:181
+msgid "User status updated"
+msgstr "用户状态已更新"
+
+#: app.py:184
+msgid "User admin status updated"
+msgstr "用户管理员状态已更新"
+
+#: app.py:189
+msgid "Password updated successfully"
+msgstr "密码更新成功"
+
+#: app.py:191
+msgid "Password too short"
+msgstr "密码太短"
+
+#: app.py:215
+msgid "Registration settings updated"
+msgstr "注册设置已更新"
+
+#: templates/admin_users.html:9
+msgid "Admin Console: Users"
+msgstr "管理控制台：用户"
+
+#: templates/admin_users.html:13
+msgid "Disable Registration"
+msgstr "禁用注册"
+
+#: templates/admin_users.html:13
+msgid "Enable Registration"
+msgstr "启用注册"
+
+#: templates/admin_users.html:23 templates/login.html:15
+#: templates/register.html:15
+msgid "Username"
+msgstr "用户名"
+
+#: templates/admin_users.html:24
+msgid "Role"
+msgstr "角色"
+
+#: templates/admin_users.html:25
+msgid "Status"
+msgstr "状态"
+
+#: templates/admin_users.html:26
+msgid "Actions"
+msgstr "操作"
+
+#: templates/admin_users.html:36 templates/base.html:34
+msgid "Admin"
+msgstr "管理员"
+
+#: templates/admin_users.html:38
+msgid "User"
+msgstr "普通用户"
+
+#: templates/admin_users.html:43
+msgid "Active"
+msgstr "活跃"
+
+#: templates/admin_users.html:45
+msgid "Disabled"
+msgstr "已禁用"
+
+#: templates/admin_users.html:55
+msgid "Disable"
+msgstr "禁用"
+
+#: templates/admin_users.html:55
+msgid "Enable"
+msgstr "启用"
+
+#: templates/admin_users.html:60
+msgid "Unset Admin"
+msgstr "取消管理员"
+
+#: templates/admin_users.html:60
+msgid "Set Admin"
+msgstr "设为管理员"
+
+#: templates/admin_users.html:65
+msgid "Reset Pwd"
+msgstr "重置密码"
+
+#: templates/admin_users.html:68
+msgid "Current User"
+msgstr "当前用户"
+
+#: templates/admin_users.html:78
+#, python-format
+msgid ""
+"Reset Password for\n"
+"                                                %(username)s"
+msgstr "重置密码: %(username)s"
+
+#: templates/admin_users.html:87
+msgid ""
+"New\n"
+"                                                        Password"
+msgstr "新密码"
+
+#: templates/admin_users.html:96
+msgid "Update Password"
+msgstr "更新密码"
+
+#: templates/base.html:24
+#, python-format
+msgid "Welcome, %(username)s"
+msgstr "欢迎回来，%(username)s"
+
+#: templates/base.html:29 templates/index.html:30
+msgid "Manage Hosts"
+msgstr "管理主机"
+
+#: templates/base.html:41 templates/base.html:48 templates/base.html:71
+msgid "Auto"
+msgstr "自动"
+
+#: templates/base.html:59
+msgid "Exit"
+msgstr "退出"
+
+#: templates/base.html:81 templates/login.html:25
+msgid "Login"
+msgstr "登录"
+
+#: templates/base.html:85 templates/register.html:25
+msgid "Register"
+msgstr "注册"
+
+#: templates/index.html:27
+msgid "No hosts added yet"
+msgstr "暂未添加任何主机"
+
+#: templates/index.html:28
+msgid "Start by adding machines you want to Wake up remotely."
+msgstr "从添加您想远程唤醒的机器开始。"
+
+#: templates/index.html:40
+msgid "Sending magic packet to"
+msgstr "正在发送魔术包至"
+
+#: templates/index.html:76
+msgid "Network error while processing request."
+msgstr "处理请求时发生网络错误。"
+
+#: templates/login.html:10
+msgid "Welcome Back"
+msgstr "欢迎回来"
+
+#: templates/login.html:11
+msgid "Login to manage your WOL hosts"
+msgstr "登录以管理您的WOL主机"
+
+#: templates/login.html:20 templates/register.html:20
+msgid "Password"
+msgstr "密码"
+
+#: templates/login.html:28
+msgid "Don't have an account?"
+msgstr "还没有账户？"
+
+#: templates/login.html:29
+msgid "Register here"
+msgstr "在此注册"
+
+#: templates/manage_hosts.html:10
+msgid "Add New Host"
+msgstr "添加新主机"
+
+#: templates/manage_hosts.html:12
+msgid "Enter the details of the machine you want to wake up."
+msgstr "输入您想要唤醒的机器详细信息。"
+
+#: templates/manage_hosts.html:16
+msgid "Display Name"
+msgstr "显示名称"
+
+#: templates/manage_hosts.html:18
+msgid "e.g. My Desktop, NAS Server"
+msgstr "例如：我的桌面，NAS服务器"
+
+#: templates/manage_hosts.html:21
+msgid "MAC Address"
+msgstr "MAC 地址"
+
+#: templates/manage_hosts.html:25
+msgid ""
+"Format: 00:11:22:33:44:55 or 00-11-22-33-44-55 or\n"
+"                            001122334455"
+msgstr "格式：00:11:22:33:44:55 或 00-11-22-33-44-55 或 001122334455"
+
+#: templates/manage_hosts.html:29
+msgid "Select OS Icon (Optional)"
+msgstr "选择操作系统图标（可选）"
+
+#: templates/manage_hosts.html:56
+msgid "Cancel"
+msgstr "取消"
+
+#: templates/manage_hosts.html:59
+msgid "Save Host"
+msgstr "保存主机"
+
+#: templates/manage_hosts.html:70
+msgid "Existing Hosts"
+msgstr "现有主机"
+
+#: templates/manage_hosts.html:93
+#, python-format
+msgid "Delete host %(host_name)s?"
+msgstr "删除主机 %(host_name)s？"
+
+#: templates/manage_hosts.html:95
+msgid "Remove"
+msgstr "移除"
+
+#: templates/manage_hosts.html:102
+msgid "No hosts found. Add one on the left."
+msgstr "未找到主机。在左侧添加一个。"
+
+#: templates/register.html:10
+msgid "Create Account"
+msgstr "创建账户"
+
+#: templates/register.html:11
+msgid "Join to start waking up your machines"
+msgstr "加入并开始唤醒您的机器"
+
+#: templates/register.html:28
+msgid "Already have an account?"
+msgstr "已经有账户了？"
+
+#: templates/register.html:29
+msgid "Login here"
+msgstr "在此登录"
+
+#~ msgid "{editor}: Editing failed"
+#~ msgstr ""
+
+#~ msgid "{editor}: Editing failed: {e}"
+#~ msgstr ""
+
+#~ msgid "{text} {deprecated_message}"
+#~ msgstr ""
+
+#~ msgid "Options"
+#~ msgstr ""
+
+#~ msgid "Got unexpected extra argument ({args})"
+#~ msgid_plural "Got unexpected extra arguments ({args})"
+#~ msgstr[0] ""
+
+#~ msgid "DeprecationWarning: The command {name!r} is deprecated.{extra_message}"
+#~ msgstr ""
+
+#~ msgid "Aborted!"
+#~ msgstr ""
+
+#~ msgid "Commands"
+#~ msgstr ""
+
+#~ msgid "Missing command."
+#~ msgstr ""
+
+#~ msgid "No such command {name!r}."
+#~ msgstr ""
+
+#~ msgid "Value must be an iterable."
+#~ msgstr ""
+
+#~ msgid "Takes {nargs} values but 1 was given."
+#~ msgid_plural "Takes {nargs} values but {len} were given."
+#~ msgstr[0] ""
+
+#~ msgid ""
+#~ "DeprecationWarning: The {param_type} {name!r} "
+#~ "is deprecated.{extra_message}"
+#~ msgstr ""
+
+#~ msgid "env var: {var}"
+#~ msgstr ""
+
+#~ msgid "default: {default}"
+#~ msgstr ""
+
+#~ msgid "required"
+#~ msgstr ""
+
+#~ msgid "(dynamic)"
+#~ msgstr ""
+
+#~ msgid "%(prog)s, version %(version)s"
+#~ msgstr ""
+
+#~ msgid "Show the version and exit."
+#~ msgstr ""
+
+#~ msgid "Show this message and exit."
+#~ msgstr ""
+
+#~ msgid "Error: {message}"
+#~ msgstr ""
+
+#~ msgid "Try '{command} {option}' for help."
+#~ msgstr ""
+
+#~ msgid "Invalid value: {message}"
+#~ msgstr ""
+
+#~ msgid "Invalid value for {param_hint}: {message}"
+#~ msgstr ""
+
+#~ msgid "Missing argument"
+#~ msgstr ""
+
+#~ msgid "Missing option"
+#~ msgstr ""
+
+#~ msgid "Missing parameter"
+#~ msgstr ""
+
+#~ msgid "Missing {param_type}"
+#~ msgstr ""
+
+#~ msgid "Missing parameter: {param_name}"
+#~ msgstr ""
+
+#~ msgid "No such option: {name}"
+#~ msgstr ""
+
+#~ msgid "Did you mean {possibility}?"
+#~ msgid_plural "(Possible options: {possibilities})"
+#~ msgstr[0] ""
+
+#~ msgid "unknown error"
+#~ msgstr ""
+
+#~ msgid "Could not open file {filename!r}: {message}"
+#~ msgstr ""
+
+#~ msgid "Usage:"
+#~ msgstr ""
+
+#~ msgid "Argument {name!r} takes {nargs} values."
+#~ msgstr ""
+
+#~ msgid "Option {name!r} does not take a value."
+#~ msgstr ""
+
+#~ msgid "Option {name!r} requires an argument."
+#~ msgid_plural "Option {name!r} requires {nargs} arguments."
+#~ msgstr[0] ""
+
+#~ msgid "Shell completion is not supported for Bash versions older than 4.4."
+#~ msgstr ""
+
+#~ msgid "Couldn't detect Bash version, shell completion is not supported."
+#~ msgstr ""
+
+#~ msgid "Repeat for confirmation"
+#~ msgstr ""
+
+#~ msgid "Error: The value you entered was invalid."
+#~ msgstr ""
+
+#~ msgid "Error: {e.message}"
+#~ msgstr ""
+
+#~ msgid "Error: The two entered values do not match."
+#~ msgstr ""
+
+#~ msgid "Error: invalid input"
+#~ msgstr ""
+
+#~ msgid "Press any key to continue..."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Choose from:\n"
+#~ "\t{choices}"
+#~ msgstr ""
+
+#~ msgid "{value!r} is not {choice}."
+#~ msgid_plural "{value!r} is not one of {choices}."
+#~ msgstr[0] ""
+
+#~ msgid "{value!r} does not match the format {format}."
+#~ msgid_plural "{value!r} does not match the formats {formats}."
+#~ msgstr[0] ""
+
+#~ msgid "{value!r} is not a valid {number_type}."
+#~ msgstr ""
+
+#~ msgid "{value} is not in the range {range}."
+#~ msgstr ""
+
+#~ msgid "{value!r} is not a valid boolean. Recognized values: {states}"
+#~ msgstr ""
+
+#~ msgid "{value!r} is not a valid UUID."
+#~ msgstr ""
+
+#~ msgid "file"
+#~ msgstr ""
+
+#~ msgid "directory"
+#~ msgstr ""
+
+#~ msgid "path"
+#~ msgstr ""
+
+#~ msgid "{name} {filename!r} does not exist."
+#~ msgstr ""
+
+#~ msgid "{name} {filename!r} is a file."
+#~ msgstr ""
+
+#~ msgid "{name} {filename!r} is a directory."
+#~ msgstr ""
+
+#~ msgid "{name} {filename!r} is not readable."
+#~ msgstr ""
+
+#~ msgid "{name} {filename!r} is not writable."
+#~ msgstr ""
+
+#~ msgid "{name} {filename!r} is not executable."
+#~ msgstr ""
+
+#~ msgid "{len_type} values are required, but {len_value} was given."
+#~ msgid_plural "{len_type} values are required, but {len_value} were given."
+#~ msgstr[0] ""
+

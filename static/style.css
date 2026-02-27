@@ -1,0 +1,46 @@
+/* Custom styling for WOL Console */
+body {
+    background-color: #f8f9fa;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.host-card {
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+}
+
+.host-card.active-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+    border-color: #0d6efd !important;
+}
+
+.host-icon {
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+}
+
+.bg-primary {
+    background-color: #4f46e5 !important;
+}
+
+.text-primary {
+    color: #4f46e5 !important;
+}
+
+.btn-primary {
+    background-color: #4f46e5;
+    border-color: #4f46e5;
+}
+
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active {
+    background-color: #4338ca;
+    border-color: #4338ca;
+}
+
+.bg-primary-subtle {
+    background-color: #e0e7ff !important;
+}

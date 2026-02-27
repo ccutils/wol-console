@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row row-cols-1 row-cols-lg-2 g-4 mt-2">
+    <!-- Add new host section -->
+    <div class="col">
+        <div class="card shadow border-0 rounded-4 h-100">
+            <div class="card-body p-4 p-md-5">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="fw-bold text-primary mb-0">{{ _('Add New Host') }}</h3>
+                </div>
+                <p class="text-muted mb-4">{{ _('Enter the details of the machine you want to wake up.') }}</p>
+
+                <form method="POST">
+                    <div class="mb-4">
+                        <label for="name" class="form-label fw-bold text-secondary">{{ _('Display Name') }}</label>
+                        <input type="text" class="form-control form-control-lg bg-light border-0" id="name" name="name"
+                            placeholder="{{ _('e.g. My Desktop, NAS Server') }}" required autofocus>
+                    </div>
+                    <div class="mb-4">
+                        <label for="mac_address" class="form-label fw-bold text-secondary">{{ _('MAC Address')
+                            }}</label>
+                        <input type="text" class="form-control form-control-lg bg-light border-0 font-monospace"
+                            id="mac_address" name="mac_address" placeholder="e.g. 00:1A:2B:3C:4D:5E" required>
+                        <div class="form-text mt-2 text-muted">{{ _('Format: 00:11:22:33:44:55 or 00-11-22-33-44-55 or
+                            001122334455') }}</div>
+                    </div>
+                    <div class="mb-5">
+                        <label class="form-label fw-bold text-secondary">{{ _('Select OS Icon (Optional)') }}</label>
+                        <div class="d-flex flex-wrap gap-3">
+                            <!-- Default empty icon selection -->
+                            <div class="form-check p-0">
+                                <input class="btn-check" type="radio" name="icon" id="icon_none" value="" checked>
+                                <label
+                                    class="btn btn-outline-primary p-3 rounded-circle d-flex justify-content-center align-items-center shadow-sm"
+                                    for="icon_none" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                                    🖥️
+                                </label>
+                            </div>
+                            <!-- Dynamic icon selections -->
+                            {% for icon_file in icons %}
+                            <div class="form-check p-0">
+                                <input class="btn-check" type="radio" name="icon" id="icon_{{ loop.index }}"
+                                    value="{{ icon_file }}">
+                                <label
+                                    class="btn btn-outline-primary p-3 rounded-circle d-flex justify-content-center align-items-center shadow-sm"
+                                    for="icon_{{ loop.index }}" style="width: 60px; height: 60px;">
+                                    <img src="{{ url_for('static', filename='svg-os/' + icon_file) }}"
+                                        alt="{{ icon_file }}" style="width: 100%; height: 100%; object-fit: contain;">
+                                </label>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('index') }}" class="btn btn-light btn-lg rounded-pill px-4">{{ _('Cancel')
+                            }}</a>
+                        <button type="submit" class="btn btn-primary btn-lg rounded-pill px-5 shadow-sm fw-bold">{{
+                            _('Save Host') }}</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Manage Existing Hosts section -->
+    <div class="col">
+        <div class="card shadow border-0 rounded-4 h-100 bg-light">
+            <div class="card-body p-4 p-md-5">
+                <h3 class="fw-bold text-secondary mb-4">{{ _('Existing Hosts') }}</h3>
+                {% if hosts %}
+                <div class="list-group list-group-flush bg-transparent gap-2">
+                    {% for host in hosts %}
+                    <div
+                        class="list-group-item list-group-item-action d-flex justify-content-between align-items-center rounded-3 bg-white shadow-sm p-3 border-0">
+                        <div class="d-flex align-items-center">
+                            <div class="bg-primary bg-opacity-10 rounded d-flex justify-content-center align-items-center me-3"
+                                style="width: 45px; height: 45px; overflow: hidden; font-size: 1.25rem;">
+                                {% if host.icon %}
+                                <img src="{{ url_for('static', filename='svg-os/' + host.icon) }}"
+                                    style="width: 60%; height: 60%; object-fit: contain;">
+                                {% else %}
+                                <span>🖥️</span>
+                                {% endif %}
+                            </div>
+                            <div>
+                                <h6 class="mb-0 fw-bold">{{ host.name }}</h6>
+                                <small class="text-muted font-monospace">{{ host.mac_address }}</small>
+                            </div>
+                        </div>
+                        <form action="{{ url_for('delete_host', host_id=host.id) }}" method="post" class="m-0">
+                            <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3"
+                                onclick="return confirm('{{ _(" Delete host %(host_name)s?", host_name=host.name)
+                                }}');">{{
+                                _('Remove') }}</button>
+                        </form>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-5">
+                    <p class="text-muted">{{ _('No hosts found. Add one on the left.') }}</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Custom style for icon radio buttons */
+    .btn-check:checked+.btn-outline-primary {
+        background-color: #e0e7ff;
+        border-color: #4f46e5;
+        border-width: 2px;
+        transform: scale(1.1);
+    }
+</style>
+{% endblock %}
